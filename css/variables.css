@@ -1,0 +1,40 @@
+/* css/variables.css */
+:root {
+  /* Цветовая палитра Нуар & Детектив */
+  --color-bg-dark: #090a0c;       /* Глубокий черный/угольный фон */
+  --color-bg-desk: #121417;       /* Цвет темного рабочего стола */
+  --color-accent-gold: #c5a880;   /* Винтажное золото/бронза для заголовков и рамок */
+  --color-accent-gold-glow: rgba(197, 168, 128, 0.4);
+  --color-accent-red: #8a1c14;    /* Кроваво-красный сургуч и печати */
+  --color-accent-red-hover: #a3221b;
+  --color-text-light: #e2dcd5;    /* Цвет старой бумаги/слоновой кости для текста */
+  --color-text-muted: #8e8a82;    /* Приглушенный серый */
+  
+  /* Эффекты свечения и атмосфера */
+  --color-glow-green: #00ff66;    /* Изумрудное свечение для Оза и кода Алисы */
+  --color-glow-green-dim: rgba(0, 255, 102, 0.2);
+  --color-glow-cyan: #00f0ff;     /* Синий неон для чертежей */
+  
+  /* Градиенты */
+  --grad-noir-overlay: radial-gradient(circle at 50% 50%, transparent 20%, rgba(0,0,0,0.85) 100%);
+  --grad-gold-text: linear-gradient(135deg, #ffe0b3 0%, #c5a880 50%, #91754f 100%);
+  --grad-metal-btn: linear-gradient(to bottom, #757a85 0%, #4f535c 40%, #26292e 100%);
+  
+  /* Шрифты */
+  --font-title: 'Cinzel', 'Playfair Display', 'Cormorant Garamond', serif;
+  --font-ui: 'Montserrat', 'Inter', sans-serif;
+  --font-typewriter: 'Courier Prime', 'PT Mono', monospace;
+  
+  /* Тайминги анимаций */
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.2s ease;
+  --transition-heavy: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* Тени */
+  --shadow-wax-seal: 0 15px 30px rgba(0,0,0,0.6), inset 0 0 10px rgba(0,0,0,0.8), inset 2px 3px 12px rgba(255,255,255,0.2), inset -2px -2px 15px rgba(0,0,0,0.5);
+  --shadow-wax-seal-active: 0 5px 15px rgba(0,0,0,0.6), inset 0 0 15px rgba(0,0,0,0.9), inset 1px 1px 5px rgba(255,255,255,0.1);
+  --shadow-paper: 5px 15px 35px rgba(0, 0, 0, 0.5);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-book-hover: 20px 40px 50px rgba(0, 0, 0, 0.8);
+  --shadow-metal-btn: 0 4px 10px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.3);
+}

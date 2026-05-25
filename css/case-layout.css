@@ -1,0 +1,1008 @@
+/* css/case-layout.css */
+
+/* ==========================================================================
+   ДВУХУРОВНЕВАЯ СТРУКТУРА ДЕЛА
+   ========================================================================== */
+.case-page {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow-y: auto; /* Включается при разблокировке */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  background-color: var(--color-bg-dark);
+}
+
+.case-page.active {
+  opacity: 1;
+  pointer-events: all;
+  z-index: 25;
+}
+
+/* 1. Верхний уровень (Экран-обложка) */
+.case-cover-section {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  padding: 8% 6% 4% 6%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Специфические бэкграунды для обложек */
+.case-page.alice-case .case-cover-section {
+  background: radial-gradient(circle at 60% 50%, #291e18 0%, #120d0b 100%);
+}
+.case-page.negroes-case .case-cover-section {
+  background: radial-gradient(circle at 60% 50%, #202329 0%, #0d0f12 100%);
+}
+.case-page.oz-case .case-cover-section {
+  background: radial-gradient(circle at 60% 50%, #15241b 0%, #080d0a 100%);
+}
+
+.cover-left {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 5;
+}
+
+.cover-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  letter-spacing: 2px;
+  color: var(--color-accent-gold);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+}
+
+.cover-subtitle {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  color: var(--color-text-light);
+  margin-bottom: 40px;
+}
+
+.cover-desc {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 480px;
+  margin-bottom: 50px;
+}
+
+.cover-right {
+  flex: 1.3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 100%;
+}
+
+.cover-still-life {
+  width: 90%;
+  height: 85%;
+  position: relative;
+  background: rgba(18, 20, 23, 0.4);
+  border: 1px solid rgba(197, 168, 128, 0.08);
+  border-radius: 6px;
+  box-shadow: var(--shadow-paper), inset 0 0 50px rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 2. Нижний уровень (Интерактивное расследование) */
+.case-longread-section {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 4% 60px 4%;
+  overflow: hidden;
+}
+
+.case-page.alice-case .case-longread-section {
+  background: radial-gradient(circle at 50% 50%, #201a15 0%, #0d0a08 100%); /* Деревянный стол */
+}
+.case-page.negroes-case .case-longread-section {
+  background: radial-gradient(circle at 50% 50%, #1e2025 0%, #0c0d10 100%); /* Металлический стол */
+}
+.case-page.oz-case .case-longread-section {
+  background: radial-gradient(circle at 50% 50%, #132418 0%, #070d09 100%); /* Зеленое сукно/кожа */
+}
+
+/* Кнопка возврата к обложке */
+.btn-back-to-cover {
+  position: absolute;
+  top: 30px;
+  left: 4%;
+  font-family: var(--font-ui);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--color-accent-gold);
+  background: none;
+  border: 1px solid var(--color-accent-gold-glow);
+  padding: 8px 20px;
+  cursor: pointer;
+  z-index: 100;
+  transition: var(--transition-smooth);
+}
+
+.btn-back-to-cover:hover {
+  background: rgba(197, 168, 128, 0.1);
+  border-color: var(--color-accent-gold);
+}
+
+/* ==========================================================================
+   ИНТЕРАКТИВЫ ДЕЛА №1 (АЛИСА)
+   ========================================================================== */
+.alice-desktop {
+  width: 100%;
+  height: 90vh;
+  position: relative;
+  display: flex;
+  gap: 30px;
+}
+
+/* Детективная пробковая доска на стене */
+.corkboard {
+  position: absolute;
+  top: -8%;
+  left: 0;
+  width: 100%;
+  height: 42%;
+  background: rgba(45, 34, 25, 0.3);
+  border: 12px solid #231b14;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.8), var(--shadow-paper);
+  border-radius: 4px;
+}
+
+.board-photo {
+  position: absolute;
+  width: 15%;
+  height: auto;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.polaroid-frame {
+  background: #f8f5f0;
+  padding: 8px 8px 25px 8px;
+  box-shadow: 2px 5px 15px rgba(0,0,0,0.5);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.polaroid-img {
+  width: 100%;
+  height: auto;
+  background: #222; /* Placeholder if image is missing */
+  display: block;
+}
+
+.polaroid-caption {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #333;
+  margin-top: 10px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.board-photo:hover {
+  transform: scale(1.15) rotate(0deg) !important;
+  z-index: 15;
+}
+
+.pin-element {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: red;
+  top: -6px;
+  left: calc(50% - 6px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Шахматная доска */
+.chessboard-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  height: 60%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chessboard {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #3e2723;
+  border: 15px solid #2d1912;
+  box-shadow: var(--shadow-paper);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+}
+
+.chess-cell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.chess-cell.black {
+  background: #4e342e;
+}
+.chess-cell.white {
+  background: #d7ccc8;
+}
+
+.chess-piece {
+  font-size: 2.2rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  user-select: none;
+  z-index: 5;
+}
+
+.chess-piece.highlighted {
+  filter: drop-shadow(0 0 10px var(--color-glow-green));
+  animation: chess-pulse 1.5s infinite;
+}
+
+@keyframes chess-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.chess-label {
+  margin-top: 15px;
+  font-family: var(--font-typewriter);
+  font-size: 0.85rem;
+  background: #fbf5e6;
+  color: #2b1f15;
+  padding: 4px 15px;
+  box-shadow: 2px 5px 10px rgba(0,0,0,0.3);
+  transform: rotate(-2deg);
+}
+
+/* Выбор карты */
+.cards-deck-wrapper {
+  position: absolute;
+  bottom: 5%;
+  left: 42%;
+  width: 25%;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-deck {
+  width: 100%;
+  height: 80%;
+  position: relative;
+}
+
+.drawn-card {
+  position: absolute;
+  width: 120px;
+  height: 180px;
+  background: #e2dcd5;
+  border-radius: 6px;
+  border: 6px solid #fff;
+  box-shadow: 2px 5px 15px rgba(0,0,0,0.5);
+  left: calc(50% - 60px);
+  bottom: 0;
+  transform-origin: bottom center;
+  transition: var(--transition-heavy);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Веерный расклад */
+.drawn-card:nth-child(1) { transform: rotate(-20deg); }
+.drawn-card:nth-child(2) { transform: rotate(-10deg); }
+.drawn-card:nth-child(3) { transform: rotate(0deg); }
+.drawn-card:nth-child(4) { transform: rotate(10deg); }
+.drawn-card:nth-child(5) { transform: rotate(20deg); }
+
+.drawn-card:hover {
+  transform: translateY(-40px) rotate(0deg) scale(1.1) !important;
+  z-index: 10;
+  box-shadow: 5px 15px 25px rgba(0,0,0,0.6);
+}
+
+/* ==========================================================================
+   ИНТЕРАКТИВЫ ДЕЛА №2 (ДЕСЯТЬ НЕГРИТЯТ) - НОВЫЙ ДИЗАЙН
+   ========================================================================== */
+.new-layout {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Фотографии с отпечатками */
+.negroes-photos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.polaroid-fingerprint {
+  position: absolute;
+  background: #f8f5f0;
+  padding: 10px 10px 30px 10px;
+  box-shadow: 2px 5px 15px rgba(0,0,0,0.7);
+  border-radius: 2px;
+  width: 160px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.polaroid-fingerprint:hover {
+  transform: scale(1.1) rotate(0deg) !important;
+  z-index: 20;
+}
+.photo-inner {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #222;
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+.fingerprint-image {
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="rgba(255,255,255,0.7)"><path d="M50 10 C30 10, 20 30, 20 50 C20 70, 30 90, 50 90 C70 90, 80 70, 80 50 C80 30, 70 10, 50 10 Z" stroke="rgba(0,0,0,0.5)" stroke-width="2" stroke-dasharray="2,3"/></svg>') center/cover;
+  filter: contrast(1.5) grayscale(1);
+  opacity: 0.8;
+}
+
+.pin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7a1f1f;
+  top: 4px;
+  left: calc(50% - 6px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.8), inset 0 2px 2px rgba(255,255,255,0.3);
+}
+
+/* Протокол допроса */
+.negroes-center {
+  position: relative;
+  width: 450px;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.interrogation-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.paper-sheet {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #e6dfcc;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+  border-radius: 2px;
+  border: 1px solid #d4c8b2;
+}
+
+.sheet-3 {
+  transform: rotate(-3deg) translate(-10px, 10px);
+  background: #dcd4be;
+}
+.sheet-2 {
+  transform: rotate(2deg) translate(5px, 5px);
+}
+.sheet-1 {
+  transform: rotate(-1deg);
+  padding: 40px;
+  color: #1a1612;
+  font-family: 'Courier Prime', monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.protocol-content {
+  position: relative;
+  z-index: 2;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  margin-bottom: 30px;
+}
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.protocol-title {
+  text-align: center;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.city-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  font-size: 0.8rem;
+}
+
+.protocol-body-text {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.censor-line {
+  display: inline-block;
+  height: 1em;
+  background: #111;
+  vertical-align: middle;
+}
+.censor-inline {
+  display: inline-block;
+  height: 1em;
+  background: #111;
+  vertical-align: middle;
+}
+
+.censor-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.censor-blocks .censor-line.full {
+  width: 100%;
+}
+.censor-blocks .censor-line.partial-1 {
+  width: 60%;
+}
+
+.protocol-footer-lines {
+  font-size: 0.85rem;
+}
+.right-align {
+  text-align: right;
+  margin-top: 10px;
+}
+
+.signature-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  align-items: flex-end;
+}
+.signature {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.5rem;
+  transform: rotate(-5deg);
+  color: #1a1a1a;
+}
+
+/* Печати и кровь */
+.secret-stamp {
+  position: absolute;
+  border: 3px solid #b32424;
+  color: #b32424;
+  padding: 5px 10px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-align: center;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.stamp-top {
+  top: 20px;
+  right: 20px;
+  transform: rotate(5deg);
+}
+.stamp-bottom {
+  bottom: 30px;
+  right: 30px;
+  transform: rotate(-10deg);
+}
+.stamp-news {
+  top: 10px;
+  right: 10px;
+  transform: rotate(-15deg);
+  font-size: 0.8rem;
+}
+
+.blood-stain {
+  position: absolute;
+  background: rgba(138, 28, 20, 0.6);
+  border-radius: 50%;
+  filter: blur(1px);
+  pointer-events: none;
+}
+.stain-1 {
+  width: 40px;
+  height: 30px;
+  top: 40%;
+  left: -10px;
+}
+.stain-2 {
+  width: 15px;
+  height: 15px;
+  top: 45%;
+  left: 20px;
+}
+.stain-3 {
+  width: 80px;
+  height: 50px;
+  bottom: -10px;
+  left: 30%;
+}
+
+/* Солдатики */
+.negroes-soldiers-area {
+  position: absolute;
+  right: 5%;
+  top: 20%;
+  width: 25%;
+  height: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.soldiers-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.soldier-img {
+  width: 40px;
+  height: auto;
+  filter: drop-shadow(5px 10px 5px rgba(0,0,0,0.8));
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.soldier-img:hover {
+  transform: scale(1.1) translateY(-5px);
+}
+
+.broken-soldiers-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.broken-soldier-img {
+  width: 60px;
+  height: auto;
+  filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.7));
+}
+
+
+/* ==========================================================================
+   ИНТЕРАКТИВЫ ДЕЛА №3 (ВОЛШЕБНИК ОЗ) - НОВЫЙ ДИЗАЙН
+   ========================================================================== */
+.new-oz-layout {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Чертеж по центру */
+.oz-blueprint-center {
+  position: relative;
+  width: 60%;
+  max-width: 800px;
+  box-shadow: var(--shadow-paper);
+  z-index: 5;
+}
+
+.blueprint-img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.evidence-tag {
+  position: absolute;
+  bottom: 10%;
+  right: -5%;
+  background: #dfd4b8;
+  padding: 15px 30px;
+  border-radius: 4px;
+  box-shadow: 2px 4px 10px rgba(0,0,0,0.6);
+  font-family: var(--font-title);
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #222;
+  transform: rotate(-5deg);
+}
+.tag-hole {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #222;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+}
+.tag-string {
+  position: absolute;
+  left: -40px;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+}
+
+/* Лупы с зеленым свечением */
+.oz-magnifier {
+  position: absolute;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+}
+
+.mag-glass {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 10px solid #2a352a;
+  background: rgba(0, 255, 102, 0.15);
+  box-shadow: 0 0 30px rgba(0, 255, 102, 0.4), inset 0 0 20px rgba(0, 255, 102, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  backdrop-filter: blur(2px);
+}
+
+.mag-handle {
+  width: 80px;
+  height: 15px;
+  background: linear-gradient(to right, #b8860b, #d4af37, #8b6508);
+  border-radius: 0 10px 10px 0;
+  box-shadow: 2px 5px 10px rgba(0,0,0,0.6);
+}
+
+.mag-code {
+  color: #00ff66;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  text-shadow: 0 0 5px #00ff66;
+  text-align: center;
+}
+
+.mag-blueprint-lines {
+  width: 80%;
+  height: 80%;
+  border: 2px solid #00ff66;
+  border-radius: 10px;
+  position: relative;
+}
+.mag-blueprint-lines::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #00ff66;
+  top: 50%;
+}
+.mag-blueprint-lines::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: #00ff66;
+  left: 50%;
+}
+
+.mag-1 { top: 20%; left: 15%; transform: rotate(-30deg); }
+.mag-2 { bottom: 20%; left: 20%; transform: rotate(15deg); }
+.mag-3 { top: 10%; right: 25%; transform: rotate(45deg); }
+
+/* Газетные вырезки */
+.newspaper-clipping {
+  position: absolute;
+  background: #e2dfcd;
+  padding: 15px;
+  width: 200px;
+  box-shadow: 2px 5px 15px rgba(0,0,0,0.6);
+  color: #222;
+  font-family: 'Times New Roman', serif;
+  z-index: 4;
+}
+.news-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  border-bottom: 2px solid #222;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+.news-text {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: justify;
+}
+
+.clip-1 { top: 15%; left: 5%; transform: rotate(-8deg); }
+.clip-2 { top: 10%; right: 5%; transform: rotate(5deg); }
+
+/* Кожаный дневник */
+.oz-leather-diary {
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+  width: 280px;
+  height: 380px;
+  background: #5c3a21;
+  border-radius: 5px 15px 15px 5px;
+  box-shadow: -5px 10px 20px rgba(0,0,0,0.8), inset 5px 0 10px rgba(0,0,0,0.5);
+  border: 1px solid #3d2412;
+  z-index: 6;
+  transform: rotate(3deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.diary-band {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  background: #3d2412;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+}
+
+.diary-stamp {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: 2px solid #b32424;
+  color: #b32424;
+  padding: 5px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transform: rotate(15deg);
+  opacity: 0.7;
+}
+
+.diary-title {
+  font-family: 'Courier Prime', monospace;
+  font-size: 1.8rem;
+  color: #111;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.2);
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+.diary-subtitle {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.9rem;
+  color: #222;
+  letter-spacing: 1px;
+}
+
+/* Монеты и компас */
+.oz-coins {
+  position: absolute;
+  bottom: 5%;
+  left: 30%;
+  z-index: 10;
+}
+.oz-coins .silver-coin {
+  position: absolute;
+}
+.c1 { top: 0; left: 0; transform: rotate(10deg); }
+.c2 { top: -20px; left: 40px; transform: rotate(-25deg); }
+.c3 { top: 15px; left: 60px; transform: rotate(45deg); }
+.c4 { top: 40px; left: 10px; transform: rotate(80deg); }
+.c5 { top: 10px; left: 100px; transform: rotate(-10deg); }
+
+.oz-compass {
+  position: absolute;
+  top: 40%;
+  right: 2%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #d4af37;
+  border: 4px solid #b8860b;
+  box-shadow: 5px 10px 15px rgba(0,0,0,0.8), inset 0 5px 10px rgba(0,0,0,0.5);
+  z-index: 8;
+  background-image: radial-gradient(circle, #e6dfcc 60%, #b8860b 100%);
+}
+
+
+/* ==========================================================================
+   СТИЛИ ДЛЯ КАРТ И МОДАЛЬНОГО ОКНА (ОБЩЕЕ/АЛИСА)
+   ========================================================================== */
+
+/* Обновление карт Алисы */
+.drawn-card {
+  position: absolute;
+  width: 100px;
+  height: 150px;
+  background: #fbf8f1;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-shadow: 2px 5px 15px rgba(0,0,0,0.5);
+  left: calc(50% - 50px);
+  bottom: 10px;
+  transform-origin: bottom center;
+  transition: var(--transition-heavy);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.card-suit {
+  font-size: 2rem;
+  color: #111;
+}
+.card-suit.red { color: #a81a1a; }
+.card-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #111;
+  margin-top: 5px;
+}
+.card-value.red { color: #a81a1a; }
+
+/* Веерный расклад карт */
+.drawn-card:nth-child(1) { transform: rotate(-30deg) translateX(-40px); }
+.drawn-card:nth-child(2) { transform: rotate(-15deg) translateX(-20px); }
+.drawn-card:nth-child(3) { transform: rotate(0deg); }
+.drawn-card:nth-child(4) { transform: rotate(15deg) translateX(20px); }
+.drawn-card:nth-child(5) { transform: rotate(30deg) translateX(40px); }
+
+.drawn-card:hover {
+  transform: translateY(-40px) rotate(0deg) scale(1.15) !important;
+  z-index: 100;
+  box-shadow: 5px 15px 25px rgba(0,0,0,0.7);
+  border-color: var(--color-accent-gold);
+}
+
+/* Модальное окно */
+.info-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.info-modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.info-modal-content {
+  background: #e6dfcc;
+  padding: 40px;
+  border-radius: 4px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 10px 40px rgba(0,0,0,0.8);
+  border: 2px solid #bdae8c;
+  transform: translateY(30px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.info-modal-overlay.active .info-modal-content {
+  transform: translateY(0);
+}
+
+.info-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #333;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.3s;
+}
+.info-modal-close:hover {
+  color: #a81a1a;
+}
+
+.info-modal-header {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: #1a1612;
+  margin-bottom: 20px;
+  text-align: center;
+  border-bottom: 2px solid #bdae8c;
+  padding-bottom: 10px;
+}
+
+.info-modal-body {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: #2b251e;
+  line-height: 1.6;
+  text-align: center;
+}
